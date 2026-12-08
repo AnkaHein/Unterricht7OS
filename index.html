@@ -922,6 +922,10 @@ h2.panel-title{font-size:1.45rem; font-weight:600; line-height:1.2;}
 .zsu-merke{margin-top:14px; padding:14px 18px; border:1px dashed var(--accent-mid); border-radius:var(--radius); background:#fff; font-size:1.1rem; line-height:1.5; color:var(--ink);}
 @media (max-width:640px){ .zsu-parts{grid-template-columns:1fr;} .zsu-count{margin-left:0;} }
 @media (min-width:1000px){ #zs-unterricht > *{max-width:none;} }
+.art-slot.tafel img{cursor:zoom-in;}
+#tafel-lb{position:fixed; inset:0; z-index:9999; background:rgba(1,40,34,.88); display:none; align-items:center; justify-content:center; padding:2vmin; cursor:zoom-out;}
+#tafel-lb.on{display:flex;}
+#tafel-lb img{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:12px; background:#fff;}
 </style>
 <link rel="stylesheet" href="cl.css">
 </head>
@@ -1774,9 +1778,9 @@ h2.panel-title{font-size:1.45rem; font-weight:600; line-height:1.2;}
   <div class="tile-grid one">
     <div class="tile wide small" role="button" tabindex="0" data-goto="cl-start3"><div class="tile-art glyph"><span class="fb">?</span><img src="img/kachel-cl-warmup.png" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="tile-text"><h3>Einstieg</h3><p>Look at the farm</p></div></div>
     <div class="tile wide small" role="button" tabindex="0" data-goto="cl-vocab3"><div class="tile-art glyph"><span class="fb">Abc</span><img src="img/kachel-cl-vocab.png" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="tile-text"><h3>Vocabulary</h3><p>Word list</p></div></div>
-    <div class="tile wide small" role="button" tabindex="0" data-goto="cl-notes3"><div class="tile-art glyph"><span class="fb">✓</span><img src="img/kachel-cl-grammar.png" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="tile-text"><h3>Grammar Notes</h3><p>The rules for your exercise book</p></div></div>
-    <div class="tile wide small" role="button" tabindex="0" data-goto="cl-move3"><div class="tile-art glyph"><span class="fb">↯</span></div><div class="tile-text"><h3>Movement break</h3><p>Adjective or adverb?</p></div></div>
-    <div class="tile wide small" role="button" tabindex="0" data-goto="cl-outlook3"><div class="tile-art glyph"><span class="fb">→</span><img src="img/kachel-cl-outlook.png" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="tile-text"><h3>Outlook</h3><p>What comes next?</p></div></div>
+    <div class="tile wide small" role="button" tabindex="0" data-goto="cl-notes3"><div class="tile-art glyph"><span class="fb">✓</span><img src="img/kachel-cl-grammar.png" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="tile-text"><h3>Grammar</h3><p>Adverbs of manner and frequency</p></div></div>
+    <!-- ausgeblendet 08.12.2026: <div class="tile wide small" role="button" tabindex="0" data-goto="cl-move3"><div class="tile-art glyph"><span class="fb">↯</span></div><div class="tile-text"><h3>Movement break</h3><p>Adjective or adverb?</p></div></div> -->
+    <!-- ausgeblendet 08.12.2026: <div class="tile wide small" role="button" tabindex="0" data-goto="cl-outlook3"><div class="tile-art glyph"><span class="fb">→</span><img src="img/kachel-cl-outlook.png" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="tile-text"><h3>Outlook</h3><p>What comes next?</p></div></div> -->
     <div class="tile wide small" role="button" tabindex="0" data-goto="gp-home"><div class="tile-art glyph"><span class="fb">✎</span><img src="img/kachel-cl-grammar-practice.png" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="tile-text"><h3>Grammar Practice</h3><p>Practise at home</p></div></div>
   </div>
 </section>
@@ -1798,29 +1802,17 @@ h2.panel-title{font-size:1.45rem; font-weight:600; line-height:1.2;}
 </section>
 <section class="panel" id="cl-notes3">
   <button class="back-link" data-goto="cl-l3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>3rd Lesson</button>
-  <div class="panel-head"><h2 class="panel-title">Grammar Notes</h2></div>
-  <p class="panel-sub">Copy the notes into your exercise book.</p>
-  <div class="art-slot">
-    <img src="img/grammar-notes-3a.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
-    <div class="fb"><div class="cl-board gn"><h4>Adverbs of manner (How?)</h4>
-<div class="gn-gap"></div>
-<p class="gn-s">Bella is a <b>brave</b> dog. <small>(What kind of dog is she?)</small></p>
-<p class="gn-s">Bella jumped <b>bravely</b> into the water. <small>(How did she jump?)</small></p>
-<div class="gn-gap"></div>
-<div class="gn-list"><div class="gn-pair"><span>slow</span><i>→</i><b>slowly</b></div><div class="gn-pair"><span>brave</span><i>→</i><b>bravely</b></div><div class="gn-pair"><span>careful</span><i>→</i><b>carefully</b></div><div class="gn-pair"><span>loud</span><i>→</i><b>loudly</b></div></div><div class="gn-list"><div class="gn-pair"><span>happy</span><i>→</i><b>happ<u>ily</u></b></div><div class="gn-pair"><span>easy</span><i>→</i><b>eas<u>ily</u></b></div><div class="gn-pair"><span>terrible</span><i>→</i><b>terrib<u>ly</u></b></div><div class="gn-pair"><span>gentle</span><i>→</i><b>gent<u>ly</u></b></div></div><div class="gn-list"><div class="gn-pair"><span>good</span><i>→</i><b>well</b></div><div class="gn-pair"><span>fast</span><i>→</i><b>fast</b></div><div class="gn-pair"><span>hard</span><i>→</i><b>hard</b></div></div>
-<div class="gn-gap"></div>
-<h5>Position</h5>
-<div class="gn-pos"><span class="gn-tag">after the verb</span><p>Grandad walks <b>slowly</b>.</p></div>
-<div class="gn-pos"><span class="gn-tag t2">after the object</span><p>Grandad closed the gate <b>carefully</b>.</p></div>
-</div></div>
+  <div class="panel-head"><h2 class="panel-title">Grammar</h2></div>
+  <p class="panel-sub">Tap a board to see it bigger.</p>
+  <h3 class="section-label">Adverbs of manner</h3>
+  <div class="art-slot tafel">
+    <img src="img/cl-tafel-manner-3.png" alt="Board: Adverbs of manner – How?" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+    <div class="note-card fb">The board for adverbs of manner will be added soon.</div>
   </div>
-  <div class="art-slot">
-    <img src="img/grammar-notes-3b.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
-    <div class="fb"><div class="cl-board gn"><h4>Adverbs of frequency (How often?)</h4>
-<div class="gn-gap"></div>
-<p class="ex">always · usually · often · sometimes · never</p><p class="ex">immer · normalerweise · oft · manchmal · niemals</p>
-<div class="gn-gap"></div>
-<p><b>1</b> after <i>be</i>: Freya is <b>always</b> friendly.</p><p><b>2</b> before a full verb: Grandad <b>usually</b> feeds the sheep.</p><p><b>3</b> after don’t, can, will … and before the full verb: We don’t <b>often</b> go to the cinema. · Ben can <b>always</b> find the sheep.</p></div></div>
+  <h3 class="section-label">Adverbs of frequency</h3>
+  <div class="art-slot tafel">
+    <img src="img/cl-tafel-frequency-3.png" alt="Board: Adverbs of frequency – How often?" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+    <div class="note-card fb">The board for adverbs of frequency will be added soon.</div>
   </div>
 </section>
 <section class="panel" id="cl-move3">
@@ -3188,6 +3180,14 @@ render();
   render();
   window.__zsu={P:P,ST:ST,DATA:DATA,go:function(i){cur=i;render();}};
 })();
+</script>
+<div id="tafel-lb" role="dialog" aria-label="Board"><img alt=""></div>
+<script>
+(function(){var lb=document.getElementById('tafel-lb'),im=lb.querySelector('img');
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.closest&&t.closest('#tafel-lb')){lb.classList.remove('on');return;}
+ if(t.tagName==='IMG'&&t.closest('.art-slot.tafel')){im.src=t.src;im.alt=t.alt;lb.classList.add('on');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});})();
 </script>
 <script src="cl.js"></script>
 <script>document.querySelectorAll(".cl-aud").forEach(a=>a.addEventListener("error",()=>{a.style.display="none";document.querySelector(".cl-aud-note").style.display="block"}));</script>

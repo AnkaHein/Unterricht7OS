@@ -1,7 +1,7 @@
 /* Service Worker – Unterricht 7OS
    Seiten: erst Netz, dann Zwischenspeicher (Änderungen auf GitHub erscheinen sofort, sobald man online ist).
    Bilder & Co.: aus dem Zwischenspeicher, im Hintergrund aktualisiert. Offline funktioniert alles, was schon einmal geladen wurde. */
-const CACHE = 'unterricht7os-v32';
+const CACHE = 'unterricht7os-v33';
 const CORE = [
   "./",
   "index.html",
@@ -15,6 +15,8 @@ const CORE = [
   "icons/icon-maskable-192.png",
   "icons/icon-maskable-512.png",
   "img/kachel-englisch.png",
+  "img/cl-tafel-manner-3.png",
+  "img/cl-tafel-frequency-3.png",
   "img/kachel-deutsch.png",
   "img/kachel-ablauf.png",
   "img/kachel-ballade.png",
