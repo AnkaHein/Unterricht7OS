@@ -926,6 +926,52 @@ h2.panel-title{font-size:1.45rem; font-weight:600; line-height:1.2;}
 #tafel-lb{position:fixed; inset:0; z-index:9999; background:rgba(1,40,34,.88); display:none; align-items:center; justify-content:center; padding:2vmin; cursor:zoom-out;}
 #tafel-lb.on{display:flex;}
 #tafel-lb img{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:12px; background:#fff;}
+/* ---- Fremd sein: Aufgaben besprechen (Smartboard) ---- */
+#fs-aufgaben > *{max-width:none;}
+.fsa-chips{display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 14px;}
+.fsa-chip{font:inherit; font-size:.98rem; padding:8px 14px; border-radius:999px; border:1.5px solid var(--accent-mid); background:#fff; color:var(--accent-dark); cursor:pointer;}
+.fsa-chip.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+.fsa-card{background:linear-gradient(160deg,#fff 0%,var(--accent-pale) 100%); border:1.5px solid var(--border); border-radius:var(--radius); padding:clamp(16px,2.6vw,30px) clamp(14px,3vw,34px); min-height:240px;}
+.fsa-sect{font-size:1rem; color:var(--accent-dark); letter-spacing:.02em; margin:0 0 4px;}
+.fsa-title{font-size:clamp(1.35rem,3vw,2rem); color:var(--ink); margin:0 0 6px; line-height:1.25;}
+.fsa-q{font-size:clamp(1.05rem,2vw,1.35rem); color:var(--ink-soft); margin:0 0 14px; line-height:1.45;}
+.fsa-body{font-size:clamp(1.05rem,2vw,1.4rem); line-height:1.55; color:var(--ink);}
+.fsa-body p{margin:.4em 0;}
+.fsa-body ul,.fsa-body ol{margin:.4em 0; padding-left:1.3em;}
+.fsa-body li{margin:.3em 0;}
+.fsa-t{width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; font-size:inherit;}
+.fsa-t th{background:var(--accent-light); color:var(--accent-deep); text-align:left; padding:8px 12px; font-size:.95em;}
+.fsa-t td{padding:8px 12px; border-top:1px solid var(--border); vertical-align:top;}
+.fsa-t td.k{font-weight:600; width:26%;}
+.fsa-t td.e{height:3.4em;}
+.fsa-sol{display:inline-block; cursor:pointer; border-radius:8px; border:2px dashed var(--accent-mid); background:var(--accent-pale); padding:0 6px; min-width:3em; max-width:100%; vertical-align:top;}
+.fsa-sol .in{visibility:hidden;}
+.fsa-sol.on{border-color:transparent; background:rgba(0,150,124,.12);}
+.fsa-sol.on .in{visibility:visible;}
+.fsa-sol.blk{display:block; padding:6px 12px;}
+.fsa-wsp{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px;}
+.fsa-wsp span{background:#fff; border:1.5px solid var(--accent-mid); color:var(--accent-dark); padding:4px 12px; border-radius:999px; font-size:.95em;}
+.fsa-info td.k{width:22%;}
+.fsa-quote{border-left:4px solid var(--accent-mid); padding:6px 14px; background:#fff; border-radius:0 10px 10px 0; margin:6px 0;}
+.fsa-teach{display:none; margin-top:14px; padding:10px 14px; border:1.5px dashed #b49a4a; background:#fff9e6; border-radius:10px; font-size:.95em; color:#5a4a12;}
+.fsa-teach.on{display:block;}
+.fsa-figs{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px;}
+.fsa-fig{background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:12px; font-size:.95em;}
+.fsa-fig b{display:block; font-size:1.15em; color:var(--accent-dark);}
+.fsa-fig .ref{color:var(--ink-soft); font-size:.9em; margin-bottom:6px; display:block;}
+.fsa-fig img{display:block; width:100%; max-height:150px; object-fit:contain; margin:0 0 8px; border-radius:8px;}
+.fsa-seq{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px;}
+.fsa-seq div{background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:10px; text-align:center; font-size:.95em;}
+.fsa-seq img{display:block; width:100%; max-height:120px; object-fit:cover; border-radius:8px; margin-bottom:6px;}
+.fsa-ctrl{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; align-items:center;}
+.fsa-ctrl .sp{flex:1;}
+.fsa-count{color:var(--ink-soft); font-size:1rem;}
+@media (max-width:640px){ .fsa-t td.k{width:auto;} }
+
+.fsa-btn{font:inherit; font-size:1.05rem; padding:11px 18px; min-height:46px; border-radius:14px; border:1.5px solid var(--accent-mid); background:#fff; color:var(--accent-dark); cursor:pointer;}
+.fsa-btn:hover{background:var(--accent-light);}
+.fsa-btn.pri{background:var(--accent); border-color:var(--accent); color:#fff;}
+.fsa-btn:disabled{opacity:.4; cursor:default;}
 </style>
 <link rel="stylesheet" href="cl.css">
 </head>
@@ -1048,7 +1094,16 @@ h2.panel-title{font-size:1.45rem; font-weight:600; line-height:1.2;}
   <p class="panel-sub">Unterricht ab dem 09.12.2026</p>
   <div class="tile-grid one">
     <div class="tile wide small" role="button" tabindex="0" data-file="thiago.html"><div class="tile-art"><svg class="fb" viewBox="0 0 100 100" aria-hidden="true"><use href="#blossom"/></svg><img src="img/kachel-thiago.png" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="tile-text"><h3>Thiago kommt an</h3><p>Eine Geschichte zum Zuhören · Teil 1</p></div></div>
+    <div class="tile wide small fs-lock" data-ab="2026-12-16" role="button" tabindex="0" data-file="thiago2.html"><div class="tile-art"><svg class="fb" viewBox="0 0 100 100" aria-hidden="true"><use href="#blossom"/></svg><img src="img/kachel-thiago2.png" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="tile-text"><h3>Thiago – Tag zwei</h3><p>Zum Anhören</p></div></div>
+    <div class="tile wide small fs-lock" data-ab="2026-12-16" role="button" tabindex="0" data-goto="fs-aufgaben"><div class="tile-art glyph"><span class="fb">✓</span></div><div class="tile-text"><h3>Aufgaben besprechen</h3><p>Schritt für Schritt mit Lösungen</p></div></div>
   </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+</section>
+<section class="panel" id="fs-aufgaben">
+  <button class="back-link" data-goto="fremdsein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Fremd sein</button>
+  <div class="panel-head"><h2 class="panel-title">Aufgaben besprechen</h2></div>
+  <p class="panel-sub">Schritt für Schritt mit Lösungen</p>
+  <div id="fsa-root"></div>
   <div class="toast" role="status" aria-live="polite"></div>
 </section>
 <section class="panel" id="zeichensetzung">
@@ -3265,6 +3320,150 @@ render();
   }
   render();
   window.__zsu={P:P,ST:ST,DATA:DATA,go:function(i){cur=i;render();}};
+})();
+</script>
+<script>
+/* Freischaltung: Kacheln mit data-ab erscheinen ab diesem Datum (Vorschau für die Lehrkraft: Adresse mit ?vorschau öffnen) */
+(function(){var d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+var pv=/[?&]vorschau/.test(location.search);
+document.querySelectorAll('[data-ab]').forEach(function(e){if(!pv&&t<e.dataset.ab)e.style.display='none';});})();
+</script>
+<script>
+(function(){
+  var root=document.getElementById('fsa-root'); if(!root) return;
+  var S=function(x,blk){return '<span class="fsa-sol'+(blk?' blk':'')+'" role="button" tabindex="0"><span class="in">'+x+'</span></span>';};
+  var T=function(head,rows,cls){return '<table class="fsa-t'+(cls?' '+cls:'')+'">'+(head?'<tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>':'')+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===0?' class="k"':'')+'>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';};
+  var UL=function(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';};
+  var TEACH=function(x){return '<div class="fsa-teach">'+x+'</div>';};
+  var WS=function(a){return '<div class="fsa-wsp">'+a.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>';};
+  var RF=function(items){return T(null,items.map(function(it){return [it[0],S(it[1])];}));};
+
+  var INFOB=T(['Schule in Brasilien',''],[
+    ['Schuljahr','Februar bis Dezember, große Ferien Dezember/Januar'],
+    ['Schultag','oft nur vormittags oder nachmittags, vier bis fünf Stunden'],
+    ['Uniform','viele tragen T-Shirt mit Schulzeichen'],
+    ['Schulstufen','neun Jahre „Ensino Fundamental“, drei Jahre „Ensino Médio“'],
+    ['Noten','0 bis 10, die 10 ist die beste'],
+    ['Essen','in vielen staatlichen Schulen Snack oder warme Mahlzeit']],'fsa-info');
+
+  var DATA=[
+  {id:'a',chip:'Wer ist Thiago?',sect:'Figurencharakteristik · „Wer ist Thiago?“ (Zeilen aus dem Lesetext Teil 1: „Thiago kommt an“)',steps:[
+    {t:'Aufgabe 1 – Steckbrief',q:'Fülle den Steckbrief aus. Tippe auf eine Antwort, um sie zu zeigen.',h:
+      T(['Frage','Antwort','Zeile'],[
+        ['Wie alt ist Thiago?',S('zwölf Jahre alt'),S('Z. 7')],
+        ['Woher kommt er?',S('aus Brasilien, aus Blumenau'),S('Z. 4, Z. 8')],
+        ['Wie lange hat er schon Deutsch gelernt?',S('zwei Jahre, im Deutschkurs'),S('Z. 8')],
+        ['Wer gehört zu seiner Familie?',S('seine Mutter; seine Cousins'),S('Z. 29, 31, 46; Z. 15')],
+        ['Was vermisst er aus seiner Heimat?',S('Sonne und Sommer, Schwimmen mit den Cousins, Fußball auf der Straße, die Käsebrötchen'),S('Z. 14–15, Z. 37–38, Z. 31–32')]])},
+    {t:'Aufgabe 2 – Textstellen und Eigenschaften',q:'Thiago ist … (mehrere Antworten sind möglich)',h:
+      WS(['schüchtern','mutig','höflich','ehrlich','fleißig','unsicher','einsam','traurig','hoffnungsvoll','verlegen','lernbereit','ausdauernd'])+
+      T(['Zeile','Textstelle','Thiago ist …'],[
+        ['Z. 3','Er hielt seinen Rucksack mit beiden Händen fest.',S('unsicher, ängstlich; er sucht Halt')],
+        ['Z. 6–8','Er stellt sich auf Deutsch vor. Das hat er zu Hause vor dem Spiegel geübt.',S('mutig, fleißig, lernbereit')],
+        ['Z. 21','„Entschuldigung. Ich verstehe nicht.“',S('ehrlich, höflich')],
+        ['Z. 28','Thiago wurde rot und schob den Stuhl zurück.',S('verlegen; er passt sich an')],
+        ['Z. 33–34','Er steckte die Dose wieder in den Rucksack. Er hatte plötzlich keinen Hunger mehr.',S('traurig, verletzt; er zieht sich zurück')],
+        ['Z. 37–39','Er hätte so gern mitgespielt. „Darf ich mitspielen?“ Das konnte er sagen, aber nicht jetzt, nicht vor allen.',S('schüchtern, einsam; will dazugehören')],
+        ['Z. 47–48','„Morgen werde ich es besser machen.“',S('hoffnungsvoll, ausdauernd')]])},
+    {t:'Aufgabe 3 – Beschreibe Thiago in 6 bis 8 Sätzen',q:'Diese Satzanfänge helfen dir. Danach siehst du einen Mustertext.',h:
+      UL(['Thiago ist … Jahre alt und kommt aus …','Am Anfang wirkt er … Das sieht man daran, dass …','Er ist aber auch …, denn …','Weil niemand auf ihn zugeht, fühlt er sich …','Trotzdem …'])+
+      '<p><b>Mustertext</b></p>'+S('<div class="fsa-quote">Thiago Santos ist zwölf Jahre alt und kommt aus Blumenau in Brasilien (Z. 4, 7–8). Er ist neu in der Klasse 7b und wirkt anfangs unsicher und schüchtern: Er hält seinen Rucksack mit beiden Händen fest (Z. 3) und wird rot, als jemand kichert (Z. 9). Gleichzeitig ist er mutig und fleißig, denn er stellt sich auf Deutsch vor, obwohl er die Sprache erst aus dem Kurs kennt (Z. 6–8). Wenn er etwas nicht versteht, sagt er das ehrlich und höflich (Z. 21). Er möchte dazugehören, zum Beispiel beim Fußball, traut sich aber nicht zu fragen (Z. 37–39). Weil niemand auf ihn zugeht, fühlt er sich einsam und traurig (Z. 30, 42–43). Trotzdem gibt er nicht auf, denn er nimmt sich vor, es morgen besser zu machen (Z. 48).</div>',true)},
+    {t:'Aufgabe 4 – Die wichtigste Eigenschaft',q:'Welche Eigenschaft von Thiago ist für dich die wichtigste? Begründe mit einer Textstelle. (Eigene Antworten)',h:
+      '<p><b>Beispiel</b></p>'+S('„Ich finde ‚hoffnungsvoll‘ am wichtigsten, weil Thiago trotz der schweren Tage nicht aufgibt (Z. 48).“',true)+
+      TEACH('<b>Bewertung (nur Lehrkraft):</b> Eigenschaften werden mit Textstellen gestützt · Zeilenangaben ungefähr richtig (eine Zeile Abweichung ist okay) · Gefühle und Verhalten gedeutet, nicht nur Fakten · mehrere Eigenschaften sind richtig, wenn sie sich belegen lassen.')}
+  ]},
+  {id:'b',chip:'Schule in Brasilien',sect:'Schule in Brasilien',steps:[
+    {t:'Aufgabe 1 – Vergleich Brasilien / Deutschland',q:'Vergleiche die Schule in Brasilien mit der Schule in Deutschland (Beispiele: Sachsen).',h:
+      INFOB+'<p></p>'+T(['','Brasilien','Deutschland'],[
+        ['Schuljahr',S('Februar bis Dezember'),S('August/September bis Juli, große Ferien im Sommer (Juli/August)')],
+        ['Schultag',S('vormittags oder nachmittags, 4–5 Stunden'),S('meist vormittags, teils bis in den Nachmittag, mit Pausen; alle Kinder einer Klasse gemeinsam')],
+        ['Uniform',S('viele tragen eine'),S('kaum, normale Kleidung')],
+        ['Noten',S('0 bis 10, 10 ist am besten'),S('1 bis 6, 1 ist am besten')],
+        ['Essen',S('Snack oder warme Mahlzeit in der Schule'),S('Pausenbrot von zu Hause oder Mensa (oft gegen Bezahlung)')]])+
+      TEACH('<b>Nur für die Lehrkraft:</b> Die Angaben zu Brasilien sind gerundet. Schultag und Schulessen sind je nach Schule verschieden.')},
+    {t:'Aufgabe 2 – Was ist für Thiago neu?',q:'Nenne drei Dinge, die für Thiago in Deutschland neu sind.',h:
+      '<p><b>Mögliche Antworten</b></p>'+S(UL(['Schuljahr beginnt im Spätsommer','keine Uniform','Stuhl an den Tisch schieben (Regel)','Pausenhof und Pausenbrot','Noten 1 bis 6 statt 0 bis 10','kalter Herbst statt Sommer']),true)},
+    {t:'Aufgabe 3 – Meinung',q:'Was findest du an der Schule in Brasilien oder in Deutschland besser? Schreibe zwei Sätze. Die Begründung ist wichtig. (Eigene Antworten)',h:''}
+  ]},
+  {id:'c',chip:'Wer denkt was?',sect:'Wer denkt was? (Zeilen aus dem Lesetext Teil 2: „Thiago – Tag zwei“)',steps:[
+    {t:'Aufgabe 1 – Figuren',q:'Was ist in der Szene los? Was geht in den Figuren vor?',h:
+      '<div class="fsa-figs">'+[['Greta','Z. 11–12','greta','Sie macht einen Schritt zurück und ruft: „Spinnst du?“ Was geht ihr durch den Kopf?'],['Moritz','Z. 12–13','moritz','Er prustet los und macht „Bom dia“ nach. Warum tut er das?'],['Paul','Z. 20–25','paul','Er hätte beinahe gelächelt. Dann sieht er zu Moritz hinüber. Was denkt er?'],['Thiagos Mutter','Z. 29–39','mutter','Sie sitzt vor dem Brief und ist müde. Was geht in ihr vor?']].map(function(f){return '<div class="fsa-fig"><img src="img/thiago2-'+f[2]+'.png" alt="" onerror="this.remove()"><b>'+f[0]+'</b><span class="ref">'+f[1]+'</span>'+f[3]+'</div>';}).join('')+'</div>'},
+    {t:'Aufgabe 2 – In der Ich-Form schreiben',q:'Schreibe aus Sicht einer Figur in 5 bis 6 Sätzen. Tippe auf eine Figur, um ein Beispiel zu zeigen.',h:
+      UL(['In diesem Moment denke ich …','Ich fühle mich …, weil …','Ich habe so gehandelt, weil …','Was Thiago nicht weiß: …','Am liebsten würde ich jetzt …'])+
+      T(null,[
+        ['Greta',S('Ich habe mich furchtbar erschrocken. Plötzlich war er mir so nah, und alle haben geguckt. Ich weiß ja nicht, dass das bei ihm ein normaler Gruß ist. Ich war nur überrascht und habe nicht nachgedacht. Jetzt tut es mir fast ein bisschen leid, aber ich traue mich nicht, das zu sagen.',true)],
+        ['Moritz',S('Das war komisch, und alle haben gelacht. Wenn ich mitlache, finden mich die anderen gut. Ich wollte ihn nicht verletzen, ich habe nicht darüber nachgedacht. Er sieht so traurig aus. Hoffentlich merkt keiner, dass ich ein schlechtes Gefühl habe.',true)],
+        ['Paul',S('Ich mag ihn eigentlich. Der Ball ist ein gutes Zeichen, wir verstehen uns ein bisschen. Aber wenn Moritz sieht, dass ich mit dem Neuen lache, lachen sie vielleicht auch über mich. Ich weiß nicht, was ich tun soll.',true)],
+        ['Thiagos Mutter',S('Ich verstehe den Brief nicht und bin so müde. Gut, dass mein Sohn mir hilft. Aber er ist noch ein Kind. Ich habe hier niemanden zum Reden und muss stark sein. Ich sehe, dass es ihm in der Schule nicht gut geht, aber er erzählt nichts.',true)]])},
+    {t:'Aufgabe 3 – Was denkt die Figur?',q:'Notiere Stichworte zu jeder Figur. (Keine feste Lösung)',h:
+      T(['Figur','Was denkt die Figur?'],[['Greta','&nbsp;'],['Moritz','&nbsp;'],['Paul','&nbsp;'],['Thiagos Mutter','&nbsp;']]).replace(/<td>&nbsp;<\/td>/g,'<td class="e"></td>')},
+    {t:'Aufgabe 4 – Warum sieht jede Figur die Szene anders?',q:'Erkläre, warum die Figuren die Szene unterschiedlich erleben.',h:
+      '<p><b>Erwartung</b></p>'+S('<p>Jede Figur kennt nur ihre eigenen Gedanken, ihre Erfahrungen und ihre Angst vor der Reaktion der anderen.</p>'+UL(['Greta kennt den Brauch nicht.','Moritz will dazugehören.','Paul hat Angst, selbst ausgelacht zu werden.']),true)},
+    {t:'Aufgabe 5 – Was hätten Greta oder Moritz tun können?',q:'Was hätten Greta oder Moritz anders machen können?',h:
+      '<p><b>Beispiel</b></p>'+S(UL(['Greta hätte erst fragen können, warum Thiago das macht.','Moritz hätte nicht mitlachen müssen.','Beide hätten ihm erklären können, wie man sich in Deutschland begrüßt.']),true)}
+  ]},
+  {id:'d1',chip:'Förder: Teil 1',sect:'Förderblatt · Teil 1 „Thiago kommt an“',steps:[
+    {t:'Aufgabe 1 – Richtig oder falsch?',q:'Tippe auf eine Zeile, um die Lösung zu zeigen.',h:RF([['Thiago kommt aus Brasilien.','richtig'],['Thiago hat in der Klasse viele Freunde.','falsch'],['Thiago geht mit Paul nach Hause.','falsch'],['Der Stuhl steht im Gang.','richtig'],['Zu Hause nimmt die Mutter Thiago in den Arm.','richtig'],['Thiago isst in der Pause seine Käsebrötchen.','falsch']])},
+    {t:'Aufgabe 4 – Zwei freundliche Sätze',q:'Was kann man zu Thiago sagen? Schreibe zwei freundliche Sätze.',h:
+      '<p><b>Beispiele</b></p>'+S(UL(['„Hallo Thiago! Willst du mitspielen?“','„Komm, setz dich zu uns.“']),true)}
+  ]},
+  {id:'d2',chip:'Förder: Teil 2',sect:'Förderblatt · Teil 2 „Thiago – Tag zwei“',steps:[
+    {t:'Aufgabe 1 – Richtig oder falsch?',q:'Tippe auf eine Zeile, um die Lösung zu zeigen.',h:RF([['Thiago grüßt Greta.','richtig'],['Greta freut sich über den Gruß.','falsch'],['Die Mutter kann den Brief gut lesen.','falsch'],['Paul zeichnet einen Ball.','richtig'],['Thiago hilft seiner Mutter.','richtig'],['Paul schreit Thiago an.','falsch']])},
+    {t:'Aufgabe 2 – Wer sagt das?',q:'Wer sagt das? Tippe auf eine Zeile, um die Lösung zu zeigen.',h:RF([['„Mein kleiner Dolmetscher.“','die Mutter'],['„Bom dia, Greta!“','Thiago'],['„Fuß-ball.“','Paul']])},
+    {t:'Aufgabe 3 – Was passiert zuerst?',q:'Bringe die Bilder in die richtige Reihenfolge. Die Bilder stehen gemischt auf dem Blatt (von links nach rechts).',h:
+      '<div class="fsa-seq">'+[['Mutter mit Brief','3','3'],['Greta und der Kuss','1','1'],['Backform','4','4'],['Paul mit Ball','2','2']].map(function(f){return '<div><img src="img/thiago2-szene'+f[1]+'.png" alt="" onerror="this.remove()">'+f[0]+'<br>'+S('<b>'+f[2]+'</b>')+'</div>';}).join('')+'</div>'},
+    {t:'Aufgabe 4 – Zwei freundliche Sätze',q:'Was kann man zu Thiago sagen? Schreibe zwei freundliche Sätze.',h:
+      '<p><b>Beispiele</b></p>'+S(UL(['„Komm, wir spielen Fußball.“','„Das ist bei uns anders. Ich zeige es dir.“']),true)},
+    {t:'Aufgabe 5 – Abschreibsatz',q:'Schreibe den Satz ab.',h:S('<b>Thiago hilft seiner Mutter.</b>',true)}
+  ]},
+  {id:'d3',chip:'Förder: Wer ist Thiago?',sect:'Förderblatt · „Wer ist Thiago?“',steps:[
+    {t:'Aufgabe 1 – Was stimmt?',q:'Welche Aussagen stimmen? Tippe, um die Lösung zu zeigen.',h:
+      '<p><b>Richtig sind:</b></p>'+S(UL(['Thiago ist zwölf Jahre alt.','Thiago kommt aus Brasilien.','Thiago ist neu in der Klasse.']),true)},
+    {t:'Aufgabe 3 – Wie ist Thiago?',q:'Wie ist Thiago?',h:S('<b>schüchtern, höflich, mutig</b>',true)},
+    {t:'Aufgabe 4 – Abschreibsatz',q:'Schreibe den Satz ab.',h:S('<b>Thiago ist schüchtern und höflich.</b>',true)}
+  ]}
+  ];
+
+  var sec=0, step=0, updFn=null;
+  function el(tag,cls,html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+  function render(){
+    root.innerHTML='';
+    var chips=el('div','fsa-chips');
+    DATA.forEach(function(d,i){var b=el('button','fsa-chip'+(i===sec?' on':''),d.chip); b.type='button'; b.onclick=function(){sec=i; step=0; render();}; chips.appendChild(b);});
+    root.appendChild(chips);
+    var d=DATA[sec], s=d.steps[step];
+    var card=el('div','fsa-card');
+    card.appendChild(el('p','fsa-sect',d.sect));
+    card.appendChild(el('h3','fsa-title',s.t));
+    card.appendChild(el('p','fsa-q',s.q));
+    card.appendChild(el('div','fsa-body',s.h));
+    root.appendChild(card);
+    var ctrl=el('div','fsa-ctrl');
+    var back=el('button','fsa-btn','← Zurück'); back.type='button'; back.disabled=(step===0); back.onclick=function(){step--; render();}; ctrl.appendChild(back);
+    updFn=null;
+    var sols=card.querySelectorAll('.fsa-sol'), teach=card.querySelector('.fsa-teach');
+    if(sols.length){
+      var sb=el('button','fsa-btn','Lösung zeigen'); sb.type='button';
+      var upd=function(){var all=[].every.call(sols,function(x){return x.classList.contains('on');}); sb.textContent=all?'Lösung verbergen':'Lösung zeigen';};
+      sb.onclick=function(){var all=[].every.call(sols,function(x){return x.classList.contains('on');}); [].forEach.call(sols,function(x){x.classList.toggle('on',!all);}); upd();};
+      updFn=upd; ctrl.appendChild(sb);
+    }
+    if(teach){var tb=el('button','fsa-btn','Hinweis für die Lehrkraft'); tb.type='button'; tb.onclick=function(){teach.classList.toggle('on');}; ctrl.appendChild(tb);}
+    ctrl.appendChild(el('span','sp'));
+    ctrl.appendChild(el('span','fsa-count',(step+1)+' / '+d.steps.length));
+    var nx=el('button','fsa-btn pri',(step===d.steps.length-1?'Ende':'Weiter →')); nx.type='button'; nx.disabled=(step===d.steps.length-1); nx.onclick=function(){step++; render();}; ctrl.appendChild(nx);
+    root.appendChild(ctrl);
+  }
+  root.addEventListener('click',function(e){var s=e.target.closest('.fsa-sol'); if(s){s.classList.toggle('on'); if(updFn) updFn();}});
+  document.addEventListener('keydown',function(e){
+    if(!document.getElementById('fs-aufgaben').classList.contains('active')) return;
+    if(e.target.closest&&e.target.closest('input,textarea')) return;
+    var d=DATA[sec];
+    if(e.key==='ArrowRight'&&step<d.steps.length-1){step++; render();}
+    if(e.key==='ArrowLeft'&&step>0){step--; render();}
+  });
+  render();
+  window.__fsa={DATA:DATA,go:function(a,b){sec=a; step=b||0; render();}};
 })();
 </script>
 <div id="tafel-lb" role="dialog" aria-label="Board"><img alt=""></div>

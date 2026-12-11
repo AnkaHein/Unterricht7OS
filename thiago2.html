@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiago – Tag zwei</title>
+<style>
+:root{--petrol:#008E80;--dark:#00443E;--mint:#EAF6F4;--bg:#fbfdfc;--ink:#1f2a29}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--bg);z-index:10}
+.screen.on{display:flex}
+.screen h1{font-size:clamp(30px,6vw,64px);margin:0 0 .3em;color:var(--dark);letter-spacing:.01em}
+.screen p{font-size:clamp(17px,2.4vw,24px);max-width:34em;line-height:1.5;margin:.3em 0}
+.sub{color:#4b5d5a}
+.btn{margin-top:1.2em;background:var(--petrol);color:#fff;border:0;border-radius:999px;padding:.8em 2em;font-size:clamp(18px,2.4vw,24px);font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,142,128,.35)}
+.btn:hover{background:#007a6e}
+.btn.ghost{background:transparent;color:var(--petrol);border:2px solid var(--petrol);box-shadow:none}
+.cover{position:absolute;inset:0;background:center/cover url(img/thiago2-szene1.png);opacity:.16}
+.screen>*:not(.cover){position:relative}
+#stage{width:min(100vw,calc((100vh - 64px) * 16 / 9));aspect-ratio:16/9;position:relative;margin-top:0}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+#stage img.on{opacity:1}
+#bar{height:64px;width:min(100vw,calc((100vh - 64px) * 16 / 9));display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:12px}
+#dots{display:flex;gap:8px}
+#dots i{width:12px;height:12px;border-radius:50%;background:#cfe3e0;display:block;transition:background .4s}
+#dots i.done{background:var(--petrol)}
+#dots i.cur{background:var(--dark);box-shadow:0 0 0 3px rgba(0,142,128,.3)}
+.ic{background:#fff;border:2px solid var(--petrol);color:var(--petrol);border-radius:999px;height:44px;min-width:44px;padding:0 16px;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ic:hover{background:var(--mint)}
+#hint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:rgba(255,255,255,.9);color:var(--dark);border-radius:999px;padding:.4em 1.2em;font-size:clamp(14px,2vw,20px);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+#hint.show{opacity:1}
+#play{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.55)}
+#play.on{display:flex}
+
+#stage{background:var(--mint)}
+#stage .miss{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#4b5d5a;font-size:clamp(16px,2.2vw,22px)}
+#next{position:absolute;right:3%;bottom:5%;opacity:0;pointer-events:none;transition:opacity .8s;margin:0;animation:pulse 1.8s ease-in-out infinite}
+#next.show{opacity:1;pointer-events:auto}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#dots{gap:10px}
+#dots button{width:44px;height:44px;border-radius:50%;border:2px solid var(--petrol);background:#fff;color:var(--petrol);font-size:18px;font-weight:700;cursor:pointer;padding:0}
+#dots button.done{background:var(--mint)}
+#dots button.cur{background:var(--petrol);color:#fff}
+#note{position:absolute;left:50%;top:4%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:var(--dark);border-radius:999px;padding:.4em 1.2em;font-size:clamp(14px,2vw,20px);display:none;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="screen on" id="start">
+  <div class="cover"></div>
+  <h1>Tag zwei</h1>
+  <p>Hör gut zu. Was passiert mit Thiago am zweiten Tag?</p>
+  <button class="btn" id="go">Geschichte starten</button>
+</div>
+
+<div id="stage" hidden>
+  <div id="imgs"></div>
+  <div class="miss" id="miss">Bild folgt</div>
+  <div id="note">Audio folgt</div>
+  <button class="btn" id="next">Weiter ›</button>
+  <div id="play"><button class="btn" id="playbtn">▶ Abspielen</button></div>
+</div>
+<div id="bar" hidden>
+  <div id="dots"></div>
+  <div style="display:flex;gap:10px">
+    <button class="ic" id="pause" aria-label="Pause">❚❚ <span>Pause</span></button>
+    <button class="ic" id="again" aria-label="Nochmal hören">↺ <span>Nochmal hören</span></button>
+  </div>
+</div>
+
+<div class="screen" id="end">
+  <div class="cover"></div>
+  <h1>Ende</h1>
+  <button class="btn ghost" id="restart">Noch einmal von vorn</button>
+</div>
+
+<audio id="au" preload="auto"></audio>
+
+<script>
+// 4 Szenen: Bild img/thiago2-szeneN.png, Ton audio/thiago2-szeneN.mp3. Reihenfolge frei wählbar (Zahlen unten), oder mit „Weiter“.
+const N=4;
+const $=id=>document.getElementById(id);
+const au=$('au'),nextBtn=$('next'),imgs=$('imgs'),dots=$('dots');
+let cur=-1;const seen=new Set();
+for(let i=0;i<N;i++){
+  const im=new Image();im.src='img/thiago2-szene'+(i+1)+'.png';im.alt='';
+  im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease';
+  im.onerror=()=>{im.dataset.bad='1'};im.onload=()=>{im.dataset.bad=''};
+  imgs.appendChild(im);
+  const b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Szene '+(i+1));b.onclick=()=>show(i);dots.appendChild(b);
+}
+const sImgs=[...imgs.children];
+function show(i){
+  cur=i;seen.add(i);
+  sImgs.forEach((im,k)=>im.style.opacity=(k===i)?1:0);
+  $('miss').style.display=(sImgs[i].dataset.bad==='1')?'flex':'none';
+  [...dots.children].forEach((d,k)=>{d.className=k===i?'cur':(seen.has(k)?'done':'')});
+  nextBtn.classList.remove('show');$('note').style.display='none';
+  au.src='audio/thiago2-szene'+(i+1)+'.mp3';
+  $('play').classList.remove('on');
+  au.play().catch(()=>{if(!au.error)$('play').classList.add('on')});
+  $('pause').firstChild.textContent='❚❚ ';$('pause').lastElementChild.textContent='Pause';
+  nextBtn.textContent=i+1<N?'Weiter ›':'Ende ›';
+}
+au.addEventListener('ended',()=>nextBtn.classList.add('show'));
+au.addEventListener('error',()=>{$('note').style.display='block';nextBtn.classList.add('show')});
+sImgs.forEach((im,k)=>im.addEventListener('error',()=>{if(cur===k)$('miss').style.display='flex'}));
+function next(){ if(cur+1<N) show(cur+1); else finish(); }
+function finish(){au.pause();$('stage').hidden=true;$('bar').hidden=true;$('end').classList.add('on')}
+nextBtn.addEventListener('click',next);
+function begin(){seen.clear();$('start').classList.remove('on');$('end').classList.remove('on');$('stage').hidden=false;$('bar').hidden=false;show(0)}
+$('go').onclick=begin;
+$('restart').onclick=begin;
+$('again').onclick=()=>{nextBtn.classList.remove('show');au.currentTime=0;au.play().catch(()=>{})};
+$('pause').onclick=()=>{
+  if(au.paused){au.play();$('pause').firstChild.textContent='❚❚ ';$('pause').lastElementChild.textContent='Pause'}
+  else{au.pause();$('pause').firstChild.textContent='▶ ';$('pause').lastElementChild.textContent='Weiter hören'}
+};
+$('playbtn').onclick=()=>{au.play();$('play').classList.remove('on')};
+document.addEventListener('keydown',e=>{
+  if($('stage').hidden)return;
+  if(e.key==='ArrowRight')next();
+  if(e.key==='ArrowLeft'&&cur>0)show(cur-1);
+});
+</script>
+</body>
+</html>
