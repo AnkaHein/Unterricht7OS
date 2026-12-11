@@ -3404,8 +3404,10 @@ document.querySelectorAll('[data-ab]').forEach(function(e){if(!pv&&t<e.dataset.a
   ]},
   {id:'d1',chip:'Förder: Teil 1',sect:'Förderblatt · Teil 1 „Thiago kommt an“',steps:[
     {t:'Aufgabe 1 – Richtig oder falsch?',q:'Tippe auf eine Zeile, um die Lösung zu zeigen.',h:RF([['Thiago kommt aus Brasilien.','richtig'],['Thiago hat in der Klasse viele Freunde.','falsch'],['Thiago geht mit Paul nach Hause.','falsch'],['Der Stuhl steht im Gang.','richtig'],['Zu Hause nimmt die Mutter Thiago in den Arm.','richtig'],['Thiago isst in der Pause seine Käsebrötchen.','falsch']])},
-    {t:'Aufgabe 4 – Zwei freundliche Sätze',q:'Was kann man zu Thiago sagen? Schreibe zwei freundliche Sätze.',h:
-      '<p><b>Beispiele</b></p>'+S(UL(['„Hallo Thiago! Willst du mitspielen?“','„Komm, setz dich zu uns.“']),true)}
+    {t:'Aufgabe 2 – Wie fühlt sich Thiago?',q:'Verbinde jedes Bild mit dem passenden Gefühl. Tippe auf eine Zeile, um die Lösung zu zeigen.',h:T(null,[['Bild 1: Thiago kommt in die Klasse, alle schauen ihn an',S('Angst')],['Bild 2: Thiago steht allein am Zaun',S('allein')],['Bild 3: Die Mutter nimmt Thiago in den Arm',S('ein bisschen froh')]])},
+    {t:'Aufgabe 3 – Was passiert zuerst?',q:'Schreibe die Zahlen 1, 2, 3, 4 in die Kästchen. Die Bilder stehen gemischt auf dem Blatt (von links nach rechts).',h:'<div class="fsa-seq">'+[['Thiago allein am Zaun','3'],['Thiago kommt in die Klasse','1'],['Die Mutter nimmt ihn in den Arm','4'],['Der Stuhl steht im Gang','2']].map(function(f){return '<div>'+f[0]+'<br>'+S('<b>'+f[1]+'</b>')+'</div>';}).join('')+'</div>'},
+    {t:'Aufgabe 4 – Was kannst du zu Thiago sagen?',q:'Kreuze zwei Sätze an. Tippe auf eine Zeile, um die Lösung zu zeigen.',h:T(null,[['„Geh weg!“',S('falsch')],['„Hallo Thiago! Willst du mitspielen?“',S('richtig')],['„Ich will dich nicht sehen.“',S('falsch')],['„Komm, setz dich zu uns.“',S('richtig')]])},
+    {t:'Aufgabe 5 – Abschreibsatz',q:'Schreibe den Satz ab.',h:S('<b>Thiago ist neu in der Klasse.</b>',true)}
   ]},
   {id:'d2',chip:'Förder: Teil 2',sect:'Förderblatt · Teil 2 „Thiago – Tag zwei“',steps:[
     {t:'Aufgabe 1 – Richtig oder falsch?',q:'Tippe auf eine Zeile, um die Lösung zu zeigen.',h:RF([['Thiago grüßt Greta.','richtig'],['Greta freut sich über den Gruß.','falsch'],['Die Mutter kann den Brief gut lesen.','falsch'],['Paul zeichnet einen Ball.','richtig'],['Thiago hilft seiner Mutter.','richtig'],['Paul schreit Thiago an.','falsch']])},
@@ -3419,7 +3421,8 @@ document.querySelectorAll('[data-ab]').forEach(function(e){if(!pv&&t<e.dataset.a
   {id:'d3',chip:'Förder: Wer ist Thiago?',sect:'Förderblatt · „Wer ist Thiago?“',steps:[
     {t:'Aufgabe 1 – Was stimmt?',q:'Welche Aussagen stimmen? Tippe, um die Lösung zu zeigen.',h:
       '<p><b>Richtig sind:</b></p>'+S(UL(['Thiago ist zwölf Jahre alt.','Thiago kommt aus Brasilien.','Thiago ist neu in der Klasse.']),true)},
-    {t:'Aufgabe 3 – Wie ist Thiago?',q:'Wie ist Thiago?',h:S('<b>schüchtern, höflich, mutig</b>',true)},
+    {t:'Aufgabe 2 – Was passiert?',q:'Verbinde jedes Bild mit dem passenden Satz. Tippe auf eine Zeile, um die Lösung zu zeigen.',h:T(null,[['Bild 1: Die Lehrerin fragt Thiago etwas',S('Er versteht nicht.')],['Bild 2: Thiagos Stuhl steht im Gang, die Kinder lachen',S('Er wird rot.')],['Bild 3: Der Ball rollt zu Thiago, die Jungen spielen',S('Er möchte mitspielen.')]])},
+    {t:'Aufgabe 3 – Wie ist Thiago?',q:'Kreuze drei Wörter an.',h:T(null,[['laut',S('falsch')],['gemein',S('falsch')],['mutig',S('richtig')],['schüchtern',S('richtig')],['höflich',S('richtig')],['frech',S('falsch')]])},
     {t:'Aufgabe 4 – Abschreibsatz',q:'Schreibe den Satz ab.',h:S('<b>Thiago ist schüchtern und höflich.</b>',true)}
   ]}
   ];
