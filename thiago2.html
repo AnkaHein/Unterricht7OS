@@ -17,7 +17,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .btn{margin-top:1.2em;background:var(--petrol);color:#fff;border:0;border-radius:999px;padding:.8em 2em;font-size:clamp(18px,2.4vw,24px);font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,142,128,.35)}
 .btn:hover{background:#007a6e}
 .btn.ghost{background:transparent;color:var(--petrol);border:2px solid var(--petrol);box-shadow:none}
-.cover{position:absolute;inset:0;background:center/cover url(img/thiago2-szene1.png);opacity:.16}
+.cover{position:absolute;inset:0;background:center/cover url(thiago/t2s1.jpg);opacity:.16}
 .screen>*:not(.cover){position:relative}
 #stage{width:min(100vw,calc((100vh - 64px) * 16 / 9));aspect-ratio:16/9;position:relative;margin-top:0}
 #stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
@@ -79,13 +79,13 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 <audio id="au" preload="auto"></audio>
 
 <script>
-// 4 Szenen: Bild img/thiago2-szeneN.png, Ton audio/thiago2-szeneN.mp3. Reihenfolge frei wählbar (Zahlen unten), oder mit „Weiter“.
+// 4 Szenen: Bild thiago/t2sN.jpg, Ton thiago/bN.mp3. Reihenfolge frei wählbar (Zahlen unten), oder mit „Weiter“.
 const N=4;
 const $=id=>document.getElementById(id);
 const au=$('au'),nextBtn=$('next'),imgs=$('imgs'),dots=$('dots');
 let cur=-1;const seen=new Set();
 for(let i=0;i<N;i++){
-  const im=new Image();im.src='img/thiago2-szene'+(i+1)+'.png';im.alt='';
+  const im=new Image();im.src='thiago/t2s'+(i+1)+'.jpg';im.alt='';
   im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease';
   im.onerror=()=>{im.dataset.bad='1'};im.onload=()=>{im.dataset.bad=''};
   imgs.appendChild(im);
@@ -98,7 +98,7 @@ function show(i){
   $('miss').style.display=(sImgs[i].dataset.bad==='1')?'flex':'none';
   [...dots.children].forEach((d,k)=>{d.className=k===i?'cur':(seen.has(k)?'done':'')});
   nextBtn.classList.remove('show');$('note').style.display='none';
-  au.src='audio/thiago2-szene'+(i+1)+'.mp3';
+  au.src='thiago/b'+(i+1)+'.mp3';
   $('play').classList.remove('on');
   au.play().catch(()=>{if(!au.error)$('play').classList.add('on')});
   $('pause').firstChild.textContent='❚❚ ';$('pause').lastElementChild.textContent='Pause';
