@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der Tresor des Hausmeisters – Weihnachts-Escape</title>
+<style>
+:root{--petrol:#008E80;--dark:#00443E;--mint:#EAF6F4;--bg:#fbfdfc;--ink:#1f2a29;--red:#b3392f;--gold:#d9a441}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:clamp(26px,4.6vw,44px);color:var(--dark);margin:.1em 0 .1em;text-align:center}
+.lead{font-size:clamp(16px,2.2vw,21px);line-height:1.55;text-align:center;max-width:40em;margin:.4em auto}
+.btn{background:var(--petrol);color:#fff;border:0;border-radius:999px;padding:.7em 1.6em;font-size:clamp(16px,2.1vw,20px);font-weight:600;cursor:pointer;box-shadow:0 3px 10px rgba(0,142,128,.3)}
+.btn:hover{background:#007a6e}
+.btn.ghost{background:#fff;color:var(--petrol);border:2px solid var(--petrol);box-shadow:none}
+.btn.sm{padding:.4em 1em;font-size:16px}
+.pic{width:100%;aspect-ratio:16/9;background:var(--mint);border-radius:18px;overflow:hidden;position:relative;margin:12px 0}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic.sq{aspect-ratio:auto;min-height:0}
+.pic:not(.ok){display:none}
+.screen{display:none}.screen.on{display:block}
+#top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--dark);background:var(--mint);border-radius:999px;padding:.3em .9em}
+#stations{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 6px}
+.st{width:150px;border:2px solid var(--petrol);background:#fff;border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;font-size:16px;color:var(--dark);font-weight:600}
+.st .ico{font-size:30px;display:block}
+.st.done{background:var(--mint);border-color:#7cc7bd}
+.st.cur{box-shadow:0 0 0 4px rgba(0,142,128,.28)}
+.st .dg{display:block;font-size:22px;color:var(--petrol);min-height:1.3em}
+.card{background:#fff;border:2px solid #cfe3e0;border-radius:20px;padding:16px 18px;margin-top:10px}
+.card h2{margin:.1em 0 .3em;color:var(--dark);font-size:clamp(21px,3vw,30px)}
+.card p{font-size:clamp(16px,2.1vw,20px);line-height:1.55;margin:.4em 0}
+ul.hints{font-size:clamp(16px,2.1vw,20px);line-height:1.6;padding-left:1.2em;margin:.4em 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:.6em 0}
+.candle{width:84px;height:120px;border-radius:14px;border:3px dashed #9bc9c3;background:#fff;cursor:pointer;font-size:15px;color:#4b5d5a;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;position:relative}
+.candle .fl{position:absolute;top:6px;font-size:26px}
+.candle.c-rot{background:#e05a4d;border:3px solid #b3392f;color:#fff}
+.candle.c-grün{background:#4fa36a;border:3px solid #2f7a47;color:#fff}
+.candle.c-gelb{background:#f2cf4a;border:3px solid #c9a21f;color:#533}
+.candle.c-blau{background:#5b8fd6;border:3px solid #3566a8;color:#fff}
+.pos{font-size:13px;color:#4b5d5a;text-align:center;width:84px}
+select,input[type=text],input.dig{font-size:20px;padding:.4em .6em;border:2px solid var(--petrol);border-radius:10px;background:#fff;color:var(--ink)}
+.kid{display:flex;align-items:center;gap:12px;font-size:20px;margin:.4em 0}.kid b{width:90px}
+.pick{display:flex;gap:10px;flex-wrap:wrap}
+.msg{min-height:1.6em;font-weight:600;margin-top:.5em;font-size:18px}
+.msg.ok{color:#1d7a46}.msg.no{color:var(--red)}
+.tip{display:none;background:#fff8e6;border-left:5px solid var(--gold);padding:.5em .9em;border-radius:8px;margin-top:.6em;font-size:17px}
+.tip.on{display:block}
+.alpha{font-family:ui-monospace,Consolas,monospace;letter-spacing:.12em;font-size:clamp(14px,2.4vw,20px);background:var(--mint);border-radius:10px;padding:.5em .8em;margin:.6em 0;overflow-x:auto;white-space:pre}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:clamp(28px,6vw,52px);letter-spacing:.2em;color:var(--dark);background:var(--mint);display:inline-block;padding:.2em .5em;border-radius:12px}
+#safe{display:flex;gap:10px;justify-content:center;margin:.8em 0}
+#safe input{width:64px;height:76px;text-align:center;font-size:38px;font-weight:700;padding:0}
+.shake{animation:sh .4s}@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.notes{font-size:clamp(16px,2vw,19px);background:#fffdf5;border:2px dashed var(--gold);border-radius:14px;padding:.6em 1em;margin-top:12px}
+.notes b{color:var(--dark)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<canvas class="snow" id="snow"></canvas>
+<div class="wrap">
+
+<!-- START -->
+<div class="screen on" id="s-start">
+  <h1>🎄 Der Tresor des Hausmeisters</h1>
+  <div class="pic" id="pc-start"><img src="weihnachts_escape/cover.jpg" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+  <p class="lead">Heute ist der letzte Schultag vor den Ferien. In der Aula steht ein riesiger Weihnachtsbaum, aber die Lichter bleiben aus!</p>
+  <p class="lead">Herr Winter, der Hausmeister, hat den Ersatzschlüssel im Tresor eingeschlossen und ist dann ganz plötzlich in die Ferien gefahren. Er hat nur einen Zettel hinterlassen:</p>
+  <p class="lead"><i>„Löst vier Rätsel. Jedes Rätsel verrät euch eine Ziffer. Mit allen vier Ziffern öffnet ihr den Tresor.“</i></p>
+  <p class="lead"><b>Ihr habt 15 Minuten.</b> Arbeitet zu zweit oder zu dritt und redet miteinander!</p>
+  <p style="text-align:center"><button class="btn" id="go">Los geht’s</button></p>
+</div>
+
+<!-- SPIEL -->
+<div class="screen" id="s-game">
+  <div id="top"><h1 style="font-size:clamp(20px,3vw,30px);margin:0">🎄 Der Tresor des Hausmeisters</h1><span id="timer">00:00</span></div>
+  <div id="stations"></div>
+  <div class="notes" id="notes"><b>Notizzettel:</b> <span id="notetxt">Noch keine Ziffer gefunden.</span></div>
+  <div id="stage"></div>
+  <div class="card" id="safecard">
+    <h2>🔐 Der Tresor</h2>
+    <p>Gib die vier Ziffern in der Reihenfolge der Stationen ein (Station 1 bis 4).</p>
+    <div id="safe"><input class="dig" maxlength="1" inputmode="numeric"><input class="dig" maxlength="1" inputmode="numeric"><input class="dig" maxlength="1" inputmode="numeric"><input class="dig" maxlength="1" inputmode="numeric"></div>
+    <p style="text-align:center"><button class="btn" id="open">Tresor öffnen</button></p>
+    <div class="msg" id="safemsg" style="text-align:center"></div>
+  </div>
+</div>
+
+<!-- ENDE -->
+<div class="screen" id="s-end">
+  <h1>🎉 Geschafft!</h1>
+  <div class="pic" id="pc-end"><img src="weihnachts_escape/ende.jpg" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+  <p class="lead">Der Tresor springt auf. Der Ersatzschlüssel liegt darin, daneben ein kleiner Zettel von Herrn Winter:</p>
+  <p class="lead"><i>„Gut gemacht! Ihr habt klug gedacht und gut zusammengearbeitet. Schaltet die Lichter an und genießt die Ferien. Frohe Weihnachten!“</i></p>
+  <p class="lead" id="endtime"></p>
+  <p style="text-align:center"><button class="btn ghost" id="again">Noch einmal spielen</button></p>
+</div>
+</div>
+
+<script>
+(function(){
+var DIGITS=[3,4,1,7], solved=[false,false,false,false], cur=0, t0=0, tick=null;
+var $=function(s){return document.querySelector(s)};
+function show(id){document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0)}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+
+var ST=[
+ {ico:'🕯️',name:'Die Lichterkette',img:'s1.jpg'},
+ {ico:'🎁',name:'Die Wunschzettel',img:'s2.jpg'},
+ {ico:'🍪',name:'Die Plätzchen',img:'s3.jpg'},
+ {ico:'✉️',name:'Der Geheimbrief',img:'s4.jpg'}
+];
+
+function stationsBar(){
+  var h='';
+  ST.forEach(function(s,i){h+='<button class="st'+(solved[i]?' done':'')+(i===cur?' cur':'')+'" data-i="'+i+'"><span class="ico">'+s.ico+'</span>Station '+(i+1)+'<span class="dg">'+(solved[i]?DIGITS[i]:'?')+'</span></button>'});
+  $('#stations').innerHTML=h;
+  $('#stations').querySelectorAll('.st').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;render()}});
+  var n=[];solved.forEach(function(v,i){if(v)n.push('Station '+(i+1)+': <b>'+DIGITS[i]+'</b>')});
+  $('#notetxt').innerHTML=n.length?n.join(' · '):'Noch keine Ziffer gefunden.';
+}
+function picHtml(f){return '<div class="pic"><img src="weihnachts_escape/'+f+'" alt="" onload="this.parentNode.classList.add(\'ok\')" onerror="this.remove()"></div>'}
+function tipBtn(t){return '<p><button class="btn ghost sm" id="tipb">💡 Tipp</button></p><div class="tip" id="tip">'+t+'</div>'}
+function bindTip(){var b=$('#tipb');if(b)b.onclick=function(){$('#tip').classList.toggle('on')}}
+function win(i,txt){
+  solved[i]=true;stationsBar();
+  var m=$('#msg');m.className='msg ok';m.innerHTML='✔ Richtig! '+txt+' <b>Deine Ziffer: '+DIGITS[i]+'</b>';
+  if(solved.every(Boolean)){$('#safemsg').innerHTML='Alle Ziffern gefunden! Öffne den Tresor.';$('#safecard').scrollIntoView({behavior:'smooth'})}
+}
+function lose(t){var m=$('#msg');m.className='msg no';m.textContent=t}
+
+function render(){
+  stationsBar();
+  var s=ST[cur],h='<div class="card"><h2>Station '+(cur+1)+': '+s.name+'</h2>'+picHtml(s.img);
+  if(cur===0){
+    h+='<p>Vier Kerzen hängen an der Lichterkette, aber sie sind durcheinander. Tippe auf eine Kerze, um die Farbe zu ändern. Stelle sie in die richtige Reihenfolge, von links nach rechts.</p><ul class="hints"><li>Die rote Kerze steht nicht am Rand.</li><li>Die gelbe Kerze steht direkt rechts neben der roten.</li><li>Die blaue Kerze steht nicht links von der grünen.</li><li>Blau und Rot stehen nicht nebeneinander.</li></ul><div class="row" id="cs"></div>'+
+    '<p><b>Frage:</b> Auf welchem Platz von links steht die gelbe Kerze?</p>'+tipBtn('Fange mit den möglichen Plätzen für Rot an. Welche Plätze bleiben, wenn Rot nicht außen steht?');
+  }else if(cur===1){
+    h+='<p>Mia, Ben und Lena haben ihre Wunschzettel in den Briefkasten geworfen. Jeder wünscht sich genau eine Sache: ein Buch, einen Schal oder eine Mütze. Jede Sache wird nur einmal gewünscht.</p><ul class="hints"><li>Mia wünscht sich kein Buch.</li><li>Ben wünscht sich weder ein Buch noch einen Schal.</li></ul>'+
+    ['Mia','Ben','Lena'].map(function(n,i){return '<div class="kid"><b>'+n+'</b><select data-k="'+i+'"><option value="">–</option><option>Buch</option><option>Schal</option><option>Mütze</option></select></div>'}).join('')+
+    '<p><b>Merke dir:</b> Wie viele Buchstaben hat der Name des Kindes, das sich das Buch wünscht?</p>'+tipBtn('Wer hat nur eine Möglichkeit? Fange bei Ben an.');
+  }else if(cur===2){
+    h+='<p>Jemand hat die Plätzchen vom Teller gegessen! Es waren die drei Wichtel Pip, Pap und Pop. Nur einer war es. <b>Genau einer der drei lügt, die anderen beiden sagen die Wahrheit.</b></p><ul class="hints"><li>Pip sagt: „Pap war es.“</li><li>Pap sagt: „Pop war es nicht.“</li><li>Pop sagt: „Ich war es nicht.“</li></ul><p><b>Wer hat die Plätzchen gegessen?</b> (Pip ist Wichtel Nr. 1, Pap Nr. 2, Pop Nr. 3. Die Nummer ist deine Ziffer.)</p><div class="pick"><button class="btn ghost" data-w="1">Pip</button><button class="btn ghost" data-w="2">Pap</button><button class="btn ghost" data-w="3">Pop</button></div>'+tipBtn('Probiere es aus: Angenommen, Pip lügt. Passt dann alles zusammen? Dann nimm an, Pap lügt.');
+  }else{
+    h+='<p>Herr Winter hat die letzte Ziffer in einer Geheimschrift versteckt. Auf dem Brief steht nur dieses Wort:</p><p style="text-align:center"><span class="code">TJFCFO</span></p><p>Jeder Buchstabe wurde durch den Buchstaben ersetzt, der im Alphabet <b>direkt hinter ihm</b> steht. Du musst also jeden Buchstaben um eins zurückgehen. Das gesuchte Wort ist eine Zahl.</p><div class="alpha">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div><div class="row"><input type="text" id="dec" placeholder="Lösungswort" autocomplete="off"><button class="btn" id="chk">Prüfen</button></div>'+tipBtn('Der erste Buchstabe ist T. Welcher Buchstabe steht im Alphabet vor dem T?');
+  }
+  h+='<div class="msg" id="msg"></div></div>';
+  $('#stage').innerHTML=h;bindTip();
+  if(solved[cur]){var m=$('#msg');m.className='msg ok';m.innerHTML='✔ Schon gelöst. <b>Deine Ziffer: '+DIGITS[cur]+'</b>'}
+  if(cur===0)bind0();else if(cur===1)bind1();else if(cur===2)bind2();else bind3();
+}
+function bind0(){
+  var cols=['','rot','grün','gelb','blau'],state=[0,0,0,0],box=$('#cs');
+  function draw(){box.innerHTML=state.map(function(v,i){return '<div><div class="candle'+(v?' c-'+cols[v]:'')+'" data-i="'+i+'"><span class="fl">'+(v?'🔥':'')+'</span>'+(v?cols[v]:'tippen')+'</div><div class="pos">Platz '+(i+1)+'</div></div>'}).join('');
+    box.querySelectorAll('.candle').forEach(function(c){c.onclick=function(){var i=+c.dataset.i;state[i]=(state[i]+1)%5;draw();chk()}})}
+  function chk(){if(state.indexOf(0)>-1||solved[0])return;
+    var ok=state.join()==='2,1,3,4';
+    if(ok)win(0,'Grün, Rot, Gelb, Blau: Die gelbe Kerze steht an Platz 3.');else lose('Noch nicht ganz. Prüfe jeden Hinweis einzeln.')}
+  draw();
+}
+function bind1(){
+  var sel=document.querySelectorAll('select[data-k]');
+  sel.forEach(function(s){s.onchange=function(){
+    var v=[].map.call(sel,function(x){return x.value});
+    if(v.indexOf('')>-1||solved[1])return;
+    if(v[0]==='Schal'&&v[1]==='Mütze'&&v[2]==='Buch')win(1,'Lena wünscht sich das Buch. Ihr Name hat 4 Buchstaben.');
+    else lose('Das passt noch nicht zu allen Hinweisen. Jede Sache darf nur einmal vorkommen.')}})
+}
+function bind2(){
+  document.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){
+    if(solved[2])return;
+    if(b.dataset.w==='1')win(2,'Pip war es und nur Pip lügt. Pip ist Wichtel Nr. 1.');
+    else lose('Wenn das stimmt, lügen am Ende zwei Wichtel oder keiner. Probiere die anderen aus.')}})
+}
+function bind3(){
+  function chk(){var v=$('#dec').value.trim().toUpperCase().replace(/\s/g,'');if(!v)return;
+    if(v==='SIEBEN')win(3,'SIEBEN. Jeder Buchstabe war um eins verschoben.');else lose('Das ergibt noch kein sinnvolles Wort. Gehe bei jedem Buchstaben einen Schritt im Alphabet zurück.')}
+  $('#chk').onclick=chk;$('#dec').onkeydown=function(e){if(e.key==='Enter')chk()};
+}
+
+function startTimer(){t0=Date.now();clearInterval(tick);tick=setInterval(function(){$('#timer').textContent=fmt(Math.floor((Date.now()-t0)/1000))},500)}
+$('#go').onclick=function(){solved=[false,false,false,false];cur=0;document.querySelectorAll('#safe input').forEach(function(i){i.value=''});$('#safemsg').textContent='';show('#s-game');render();startTimer()};
+$('#again').onclick=function(){show('#s-start')};
+var dig=document.querySelectorAll('#safe input');
+dig.forEach(function(d,i){d.oninput=function(){d.value=d.value.replace(/\D/g,'');if(d.value&&dig[i+1])dig[i+1].focus()};d.onkeydown=function(e){if(e.key==='Backspace'&&!d.value&&dig[i-1])dig[i-1].focus();if(e.key==='Enter')$('#open').click()}});
+$('#open').onclick=function(){
+  var v=[].map.call(dig,function(d){return d.value}).join('');
+  if(v===DIGITS.join('')){clearInterval(tick);var s=Math.floor((Date.now()-t0)/1000);$('#endtime').textContent='Eure Zeit: '+fmt(s)+' Minuten';show('#s-end')}
+  else{var m=$('#safemsg');m.className='msg no';m.style.textAlign='center';m.textContent=solved.every(Boolean)?'Der Code stimmt nicht. Prüft die Reihenfolge der Ziffern!':'Der Code stimmt nicht. Löst zuerst alle vier Stationen.';$('#safe').classList.remove('shake');void $('#safe').offsetWidth;$('#safe').classList.add('shake')}
+};
+
+/* Schnee */
+var c=$('#snow'),x=c.getContext('2d'),f=[];
+function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<45;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.5+Math.random()*3,v:.3+Math.random()*.8});
+(function a(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(120,190,185,.35)';f.forEach(function(p){p.y+=p.v;p.x+=Math.sin(p.y/40)*.4;if(p.y>c.height){p.y=-5;p.x=Math.random()*c.width}x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});requestAnimationFrame(a)})();
+})();
+</script>
+</body>
+</html>
