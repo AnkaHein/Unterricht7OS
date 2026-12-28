@@ -140,3 +140,10 @@
 .sf-rule{background:#fff;border:2px solid var(--accent-dark);border-radius:var(--radius);padding:12px 16px;margin-bottom:14px;line-height:1.5}
 .sf-rule>b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--accent-deep)}.sf-rule p{margin:6px 0 0}
 .sf-test{background:#fff7e0;border:1px dashed #e0a030;border-radius:var(--radius);padding:10px 14px;line-height:1.6}
+
+.cl-hero{margin:0 0 18px;text-align:center}
+.cl-hero-title{margin:0 0 10px;font-family:var(--serif);font-size:1.7rem;color:var(--accent-deep)}
+.cl-hero img{width:100%;height:auto;display:block;border-radius:var(--radius);box-shadow:0 8px 22px -10px rgba(0,80,70,.4)}
+.cl-bubble{position:relative;display:inline-block;margin:18px auto 0;padding:12px 22px;background:#fff;border:2.5px solid var(--accent-dark);border-radius:22px;font-family:var(--serif);font-size:1.5rem;font-style:italic;color:var(--accent-deep)}
+.cl-bubble::before{content:"";position:absolute;left:50%;top:-14px;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom:14px solid var(--accent-dark)}
+.cl-bubble::after{content:"";position:absolute;left:50%;top:-9px;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom:12px solid #fff}
