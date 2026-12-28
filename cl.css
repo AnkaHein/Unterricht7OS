@@ -117,3 +117,26 @@
 .md3-in.shown{background:#fff4d6;border-bottom-color:#e0a100;color:#5a3d00}
 .md3-bar{display:flex;gap:10px;flex-wrap:wrap}
 .md3-res{margin-top:12px;font-weight:700}
+
+.tile.is-next{border-color:#d64533 !important;box-shadow:0 0 0 3px #d64533,0 10px 24px -10px rgba(214,69,51,.5)}
+.sf-q{background:var(--accent-pale);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin:0 0 14px;font-family:var(--serif);font-size:1.2rem;color:var(--accent-deep);text-align:center}
+.sf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:700px){.sf-grid{grid-template-columns:1fr}}
+.sf-card{background:#fff;border:2px solid var(--accent);border-radius:var(--radius);padding:12px 16px}
+.sf-card h4{margin:0;font-family:var(--serif);font-size:1.7rem}
+.sf-since{border-color:#e0a030}.sf-since h4{color:#b97800}
+.sf-for{border-color:var(--accent)}.sf-for h4{color:var(--accent-deep)}
+.sf-what{margin:2px 0 4px;font-weight:600}.sf-what small{font-weight:400;color:var(--ink-soft)}
+.sf-card svg{width:100%;height:auto;display:block;margin:4px 0}
+.sf-axis{stroke:#9bb;stroke-width:3;stroke-linecap:round}.sf-arrow{fill:#9bb}
+.sf-span{stroke:#e0a030;stroke-width:8;stroke-linecap:round}
+.sf-dot{fill:#e0a030;stroke:#fff;stroke-width:3}.sf-now{fill:#fff;stroke:#e0a030;stroke-width:3}.sf-now2{fill:#fff;stroke:var(--accent);stroke-width:3}
+.sf-bar{fill:var(--accent)}
+.sf-t{font:700 13px var(--sans,system-ui);fill:#444}.sf-t2{font:12px var(--sans,system-ui);fill:#667}.sf-bt{font:700 14px var(--sans,system-ui);fill:#fff}
+.sf-ex{margin:6px 0;line-height:1.6}.sf-ex b{padding:1px 6px;border-radius:6px}
+.sf-since .sf-ex b{background:#fdf0d5}.sf-for .sf-ex b{background:var(--accent-pale)}
+.sf-sent{margin:8px 0 2px;line-height:1.5}
+.k-since{color:#b97800;font-weight:800}.k-for{color:var(--accent-deep);font-weight:800}
+.sf-rule{background:#fff;border:2px solid var(--accent-dark);border-radius:var(--radius);padding:12px 16px;margin-bottom:14px;line-height:1.5}
+.sf-rule>b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--accent-deep)}.sf-rule p{margin:6px 0 0}
+.sf-test{background:#fff7e0;border:1px dashed #e0a030;border-radius:var(--radius);padding:10px 14px;line-height:1.6}
