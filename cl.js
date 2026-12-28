@@ -465,15 +465,30 @@ const IV = [
  ['run','ran','run','rennen',['ran','runned','runed'],['run','runned','runed']],
  ['see','saw','seen','sehen',['saw','seed','see'],['seed','sawed','seen']],
  ['swim','swam','swum','schwimmen',['swam','swimmed','swim'],['swimmed','swamed','swum']],
- ['take','took','taken','nehmen',['took','taked','take'],['taked','tooked','taken']]
+ ['take','took','taken','nehmen',['took','taked','take'],['taked','tooked','taken']],
+ ['find','found','found','finden',['finded','find','fount'],['finded','find','fount']],
+ ['sleep','slept','slept','schlafen',['sleeped','sleep','slep'],['sleeped','sleep','slep']],
+ ['tell','told','told','erzählen',['telled','tell','tolled'],['telled','tell','tolled']],
+ ['leave','left','left','verlassen',['leaved','leave','lefted'],['leaved','leave','lefted']],
+ ['get','got','got','bekommen',['getted','get','gotten'],['getted','get','gotten']],
+ ['come','came','come','kommen',['comed','came','coming'],['comed','come','coming']]
 ];
+/* Welche Verben gehören zu welcher Stunde? (Lesson 7 wird ergänzt, sobald die Stunde geplant ist) */
+const IV_L6 = ['be','drive','take','find','feed','see','sleep','tell','leave','get','have','ride','go','do','eat','make','come'];
+const IV_L7 = ['catch','fall','run','swim'];
+let ivSel = 'l6';
+function ivList(){
+  if(ivSel === 'l6') return IV.filter(v => IV_L6.includes(v[0]));
+  if(ivSel === 'l7') return IV.filter(v => IV_L7.includes(v[0]));
+  return IV;
+}
 (function(){
   const t = $('#cl-iv-table'); if(!t) return;
   t.innerHTML = '<tr><th>infinitive</th><th>simple past</th><th>past participle</th><th>Deutsch</th></tr>' + IV.map(v => '<tr><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td><b>'+esc(v[2])+'</b></td><td>'+esc(v[3])+'</td></tr>').join('');
 })();
-function qIVpp(){ return shuffle(IV).slice(0,10).map(v => ({prompt:v[0]+'  →  ?', big:true, options:shuffle([v[2]].concat(v[4])), answer:v[2]})); }
-function qIVpast(){ return shuffle(IV).slice(0,10).map(v => ({prompt:v[0]+'  →  ?', big:true, options:shuffle([v[1]].concat(v[5].filter(x => x !== v[1]).slice(0,3))), answer:v[1]})); }
-function qIV3(){ return shuffle(IV).slice(0,10).map(v => {
+function qIVpp(){ return shuffle(ivList()).slice(0,10).map(v => ({prompt:v[0]+'  →  ?', big:true, options:shuffle([v[2]].concat(v[4])), answer:v[2]})); }
+function qIVpast(){ return shuffle(ivList()).slice(0,10).map(v => ({prompt:v[0]+'  →  ?', big:true, options:shuffle([v[1]].concat(v[5].filter(x => x !== v[1]).slice(0,3))), answer:v[1]})); }
+function qIV3(){ return shuffle(ivList()).slice(0,10).map(v => {
   const inf = v[0], past = v[1], pp = v[2];
   const right = inf+' – '+past+' – '+pp;
   const cand = [inf+' – '+pp+' – '+past, inf+' – '+past+' – '+past, inf+' – '+inf+'ed – '+inf+'ed', inf+' – '+pp+' – '+pp, inf+' – '+inf+' – '+pp, inf+' – '+past+' – '+inf+'ed'];
@@ -497,7 +512,9 @@ const P2 = [
  ['Grandma has ___ lots of apple pies. (make)','make'],['Ben has ___ a horse many times. (ride)','ride'],['We have ___ lots of photos. (take)','take'],
  ['Have you ever ___ snails? (eat)','eat'],['We haven’t ___ Bella today. (see)','see'],['Bella has ___ a rabbit! (catch)','catch'],
  ['Jayden has ___ into the brook. (fall)','fall'],['Bella has ___ across the brook. (swim)','swim'],['Ben has ___ to the field. (run)','run'],
- ['The sheep have ___ to the hill. (go)','go'],['Jayden hasn’t ___ his homework. (do)','do'],['Grandad has ___ Bella for three years. (have)','have']
+ ['The sheep have ___ to the hill. (go)','go'],['Jayden hasn’t ___ his homework. (do)','do'],['Grandad has ___ Bella for three years. (have)','have'],
+ ['Amir has ___ the lost key. (find)','find'],['Grandad has ___ in the barn. (sleep)','sleep'],['Chloe has ___ us a funny story. (tell)','tell'],
+ ['The postman has ___ the farm. (leave)','leave'],['Freya has ___ a letter from Grandma. (get)','get'],['Jayden has ___ to the farm by bus. (come)','come']
 ];
 function qComplete(){ return shuffle(P2).slice(0,10).map(q => { const v = IV.find(x => x[0] === q[1]);
   return {prompt:q[0], options:shuffle([v[2]].concat(v[4])), answer:v[2]}; }); }
@@ -528,6 +545,20 @@ hook('#gp-p4-quiz', el => runQuiz(el, () => qRight(P4)));
 hook('#gp-i1-quiz', el => runQuiz(el, qIVpp));
 hook('#gp-i2-quiz', el => runQuiz(el, qIVpast));
 hook('#gp-i3-quiz', el => runQuiz(el, qIV3));
+/* Auswahl: Verben der Stunde 6, 7 oder alle */
+(function(){
+  const box = $('#iv-select'); if(!box) return;
+  const info = $('#iv-info');
+  function paint(){
+    box.querySelectorAll('.cl-chip').forEach(b => b.classList.toggle('on', b.dataset.sel === ivSel));
+    info.textContent = ivList().map(v => v[0]).join(' · ');
+  }
+  box.querySelectorAll('.cl-chip').forEach(b => b.addEventListener('click', () => {
+    ivSel = b.dataset.sel; paint();
+    [['#gp-i1-quiz',qIVpp],['#gp-i2-quiz',qIVpast],['#gp-i3-quiz',qIV3]].forEach(p => { const el = $(p[0]); if(el) runQuiz(el, p[1]); });
+  }));
+  paint();
+})();
 
 /* Einstieg Lesson 4: Gespräche nacheinander */
 const PAIRS4 = [
